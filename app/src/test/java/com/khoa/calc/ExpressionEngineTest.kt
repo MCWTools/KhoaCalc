@@ -13,7 +13,9 @@ class ExpressionEngineTest {
         assertEquals(0, ExpressionEngine().evaluate("(2+3)*4").compareTo(BigDecimal("20")))
     }
     @Test fun power() {
-        assertEquals(0, ExpressionEngine().evaluate("2^8").compareTo(BigDecimal("256")))
+        val actual = ExpressionEngine().evaluate("2^8")
+        println("POWER_TEST_ACTUAL=$actual")
+        assertEquals("2^8 evaluated to $actual", 0, actual.compareTo(BigDecimal("256")))
     }
     @Test fun variableAndAns() {
         val engine = ExpressionEngine(mapOf("A" to BigDecimal("25")), BigDecimal("7"))
