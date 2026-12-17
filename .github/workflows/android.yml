@@ -19,6 +19,12 @@ jobs:
           gradle-version: 8.11.1
       - run: gradle testDebugUnitTest assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KhoaCalc-test-results
+          path: app/build/test-results/testDebugUnitTest/*.xml
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
         with:
           name: KhoaCalc-debug
           path: app/build/outputs/apk/debug/*.apk
