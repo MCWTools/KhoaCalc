@@ -29,7 +29,7 @@ class ExpressionEngine(
         index = 0
         val value = expression()
         if (peek().kind != Kind.END) fail("Unexpected token '${peek().text}'")
-        return BigDecimal(value.toString())
+        return BigDecimal(value.toString()).stripTrailingZeros()
     }
 
     private fun expression(): Apfloat {
