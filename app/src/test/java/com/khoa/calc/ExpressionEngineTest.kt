@@ -14,7 +14,6 @@ class ExpressionEngineTest {
     }
     @Test fun power() {
         val actual = ExpressionEngine().evaluate("2^8")
-        println("POWER_TEST_ACTUAL=$actual")
         assertEquals("2^8 evaluated to $actual", 0, actual.compareTo(BigDecimal("256")))
     }
     @Test fun variableAndAns() {

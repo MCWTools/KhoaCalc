@@ -65,7 +65,11 @@ class ExpressionEngine(
         return if (take("^")) {
             val exponent = power()
             try {
-                ApfloatMath.pow(base, exponent)
+                val integerExponent = if (ApfloatMath.truncate(exponent).compareTo(exponent) == 0) {
+                    try { BigDecimal(exponent.toString()).longValueExact() } catch (_: ArithmeticException) { null }
+                } else null
+                if (integerExponent != null) ApfloatMath.pow(base, integerExponent)
+                else ApfloatMath.pow(base, exponent)
             } catch (_: Exception) {
                 fail("Power is outside the supported real-number domain")
             }
