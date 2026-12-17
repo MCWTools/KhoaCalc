@@ -7,17 +7,17 @@ import java.math.BigDecimal
 
 class ExpressionEngineTest {
     @Test fun precedence() {
-        assertEquals(BigDecimal("14"), ExpressionEngine().evaluate("2+3*4"))
+        assertEquals(0, ExpressionEngine().evaluate("2+3*4").compareTo(BigDecimal("14")))
     }
     @Test fun parentheses() {
-        assertEquals(BigDecimal("20"), ExpressionEngine().evaluate("(2+3)*4"))
+        assertEquals(0, ExpressionEngine().evaluate("(2+3)*4").compareTo(BigDecimal("20")))
     }
     @Test fun power() {
-        assertEquals(BigDecimal("256"), ExpressionEngine().evaluate("2^8"))
+        assertEquals(0, ExpressionEngine().evaluate("2^8").compareTo(BigDecimal("256")))
     }
     @Test fun variableAndAns() {
         val engine = ExpressionEngine(mapOf("A" to BigDecimal("25")), BigDecimal("7"))
-        assertEquals(BigDecimal("57"), engine.evaluate("A*2+Ans"))
+        assertEquals(0, engine.evaluate("A*2+Ans").compareTo(BigDecimal("57")))
     }
     @Test fun cosineUsesArbitraryPrecisionPath() {
         val value = ExpressionEngine(precisionDigits = 70, angleMode = "DEG").evaluate("cos(60)")
